@@ -10,8 +10,8 @@ export default config({
   storage: {
     kind: 'github',
     repo: {
-      owner: 'kdswaim',
-      name: 'mckee-auction'
+      owner: 'SouthardHomesLLC',
+      name: 'mckee-auction-services'
     },
     
   },

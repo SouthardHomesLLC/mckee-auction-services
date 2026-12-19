@@ -1,5 +1,14 @@
 # Astro Starter Kit: Basics
 
+## Repository and Netlify setup
+
+The site repository is `SouthardHomesLLC/mckee-auction-services`, with production
+on `main`. Connect the existing Netlify site to this repository and retain its
+environment variables. Keystatic's GitHub App must have access to this repository
+for the auction editor to save changes. If the existing app belongs to the old
+repository owner, configure an app you control and update the corresponding
+Keystatic environment variables in Netlify.
+
 ## Seller form email delivery
 
 The seller form in `src/components/seller-form.astro` posts directly to
