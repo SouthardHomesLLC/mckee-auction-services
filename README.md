@@ -11,25 +11,29 @@ Keystatic environment variables in Netlify.
 
 ## Seller form email delivery
 
-The seller form in `src/components/seller-form.astro` posts directly to
-FormSubmit, which emails `rkee40@aol.com`. Netlify does not send these emails.
+The seller form uses Netlify Forms under the name `seller-inquiry`.
+Enable form detection in Netlify before deploying. Because the homepage is
+server-rendered, `public/seller-form.html` provides the static form definition
+Netlify scans at deploy time. Keep its field names in sync with
+`src/components/seller-form.astro`. The confirmation page is
+`public/seller-thank-you.html`.
 
-- FormSubmit requires activation from the recipient's inbox. After deploying,
-  submit the live form and complete FormSubmit's verification. Ron must open
-  the activation email in AOL and confirm the form if it is not already active.
-- Check AOL's spam folder for activation and submission emails. Mark legitimate
-  FormSubmit emails as not spam. The submission subject is
-  `Seller Submission from Website`.
-- Keep FormSubmit's default CAPTCHA enabled; disabling it can trigger the
-  provider's delivery restrictions. The form uses FormSubmit's default
-  confirmation page, so no custom thank-you redirect is required.
-- A successful local build does not verify inbox delivery. Confirm a clearly
-  labeled test submission arrives after deployment and activation.
-- FormSubmit says unactivated submissions are retained for 30 days and sent
-  after activation. Check promptly if customer inquiries are missing.
+- In the McKee Netlify project, confirm `seller-inquiry` appears under Forms
+  after deployment. Submit a clearly labeled test and check both Verified and
+  Spam submissions. Submissions can be reviewed even if email delivery fails.
+- Under Forms > Submission notifications, configure email notifications for
+  `anthony.southardhomesllc@gmail.com` and `rkee40@aol.com`. Recipients must be
+  active team members or confirmed external addresses. External confirmation
+  is being rolled out by Netlify; it may not be available on every team yet.
+- Email recipients are configured in Netlify, not in the form's HTML.
+- Netlify applies Akismet spam filtering. The `bot-field` honeypot additionally
+  rejects submissions when that field is filled. No visible CAPTCHA is used.
+- Check Forms > Usage for this team's limits. Credit-based plans currently
+  include free unlimited Forms usage; legacy free plans have usage limits.
+- Local Astro previews do not process submissions. Verify on the deployed site.
 
-Provider documentation: https://formsubmit.co/documentation and
-https://formsubmit.co/help.
+Provider documentation: https://docs.netlify.com/manage/forms/setup/ and
+https://docs.netlify.com/manage/forms/notifications/.
 
 ```sh
 npm create astro@latest -- --template basics

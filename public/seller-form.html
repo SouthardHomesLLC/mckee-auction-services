@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>Seller form definition</title>
+  </head>
+  <body>
+    <!-- Netlify scans static HTML at deploy time; the visible form is server-rendered. -->
+    <form name="seller-inquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/seller-thank-you.html" hidden>
+      <input type="hidden" name="form-name" value="seller-inquiry" />
+      <input type="hidden" name="subject" value="Seller Submission from Website" />
+      <input type="text" name="bot-field" />
+      <input type="text" name="name" />
+      <input type="tel" name="phone" />
+      <textarea name="message"></textarea>
+    </form>
+  </body>
+</html>

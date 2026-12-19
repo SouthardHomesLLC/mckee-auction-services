@@ -1,23 +1,21 @@
 <section title="For Sellers" class="py-8 px-4 pb-8" id="sellers">
   <form
+    name="seller-inquiry"
     method="POST"
-    action="https://formsubmit.co/rkee40@aol.com"
+    action="/seller-thank-you.html"
+    data-netlify="true"
+    netlify-honeypot="bot-field"
     class="space-y-4 bg-white p-6 rounded-xl shadow-lg max-w-md mx-auto"
   >
-    <!-- Keep FormSubmit's default CAPTCHA enabled to avoid delivery restrictions. -->
+    <input type="hidden" name="form-name" value="seller-inquiry" />
     <input
       type="hidden"
-      name="_subject"
+      name="subject"
       value="Seller Submission from Website"
     />
-    <input type="hidden" name="_template" value="box" />
-    <input type="hidden" name="_cc" value="anthony.southardhomesllc@gmail.com" />
-    <!-- Use FormSubmit's confirmation page after submission. -->
-    <input
-      type="hidden"
-      name="_url"
-      value="https://www.ronmckeeauctionservice.com/"
-    />
+    <p hidden>
+      <label>Leave this field empty: <input name="bot-field" type="text" tabindex="-1" autocomplete="off" /></label>
+    </p>
 
     <h3 class="text-[#fe5b44] font-fru text-center">For Sellers</h3>
     <p class="font-fry text-xl pb-4">
@@ -76,8 +74,7 @@
       </button>
     </div>
     <p class="text-sm text-center">
-      Complete the verification on the next page to send your info. If you have
-      trouble, call{" "}
+      If you have trouble sending your info, call{" "}
       <a class="underline" href="tel:8122290711">
         812-229-0711
       </a>
