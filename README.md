@@ -1,5 +1,27 @@
 # Astro Starter Kit: Basics
 
+## Seller form email delivery
+
+The seller form in `src/components/seller-form.astro` posts directly to
+FormSubmit, which emails `rkee40@aol.com`. Netlify does not send these emails.
+
+- FormSubmit requires activation from the recipient's inbox. After deploying,
+  submit the live form and complete FormSubmit's verification. Ron must open
+  the activation email in AOL and confirm the form if it is not already active.
+- Check AOL's spam folder for activation and submission emails. Mark legitimate
+  FormSubmit emails as not spam. The submission subject is
+  `Seller Submission from Website`.
+- Keep FormSubmit's default CAPTCHA enabled; disabling it can trigger the
+  provider's delivery restrictions. The form uses FormSubmit's default
+  confirmation page, so no custom thank-you redirect is required.
+- A successful local build does not verify inbox delivery. Confirm a clearly
+  labeled test submission arrives after deployment and activation.
+- FormSubmit says unactivated submissions are retained for 30 days and sent
+  after activation. Check promptly if customer inquiries are missing.
+
+Provider documentation: https://formsubmit.co/documentation and
+https://formsubmit.co/help.
+
 ```sh
 npm create astro@latest -- --template basics
 ```
